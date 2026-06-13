@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پروپوزال همکاری — مهسا بهزادی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D1B2A; --primary: #1A3A5C; --accent: #C8860A;
+    --accent-light: #F5C842; --surface: #F7F4EF; --card: #FFFFFF;
+    --muted: #6B7A8D; --border: #DDD8CF; --green: #1E6B4A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Vazirmatn', sans-serif; background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.8; }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.97); backdrop-filter: blur(12px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 48px; height: 56px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .navbar-brand { font-size: 15px; font-weight: 700; color: var(--accent-light); text-decoration: none; }
+  .navbar-links { display: flex; gap: 4px; list-style: none; }
+  .navbar-links a {
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 20px; transition: all 0.2s;
+  }
+  .navbar-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+  .navbar-cta { background: var(--accent) !important; color: white !important; font-weight: 600 !important; }
+  .navbar-cta:hover { background: #d4920f !important; transform: translateY(-1px); }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(145deg, #0D1B2A 0%, #1A3A5C 55%, #0D2E1A 100%);
+    color: white; padding: 120px 72px 72px; position: relative; overflow: hidden;
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cover::before { content:''; position:absolute; top:-120px; left:-120px; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle,rgba(200,134,10,0.18) 0%,transparent 70%); pointer-events:none; }
+  .cover::after { content:''; position:absolute; bottom:-80px; right:-80px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle,rgba(245,200,66,0.10) 0%,transparent 70%); pointer-events:none; }
+  .cover-top { display:flex; justify-content:space-between; align-items:flex-start; }
+  .cover-badge { background:rgba(200,134,10,0.2); border:1px solid var(--accent); color:var(--accent-light); padding:6px 18px; border-radius:20px; font-size:12px; font-weight:600; }
+  .cover-event-label { font-size:12px; color:rgba(255,255,255,0.5); text-align:left; line-height:1.7; direction:ltr; }
+  .cover-main { margin-top:48px; flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .cover-eyebrow { font-size:12px; font-weight:600; color:var(--accent-light); letter-spacing:0.06em; margin-bottom:20px; }
+  .cover-title { font-size:52px; font-weight:800; line-height:1.2; color:#fff; margin-bottom:12px; }
+  .cover-title span { color:var(--accent-light); }
+  .cover-subtitle { font-size:18px; font-weight:400; color:rgba(255,255,255,0.70); margin-bottom:40px; max-width:520px; line-height:1.6; }
+  .cover-divider { width:60px; height:3px; background:var(--accent); margin-bottom:36px; border-radius:2px; }
+  .cover-meta { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:48px; }
+  .cover-meta-item { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:18px 20px; }
+  .cover-meta-item .label { font-size:10px; color:rgba(255,255,255,0.45); font-weight:600; margin-bottom:4px; }
+  .cover-meta-item .value { font-size:15px; font-weight:700; color:#fff; }
+  .cover-buttons { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--accent); color:white; padding:14px 28px; border-radius:8px;
+    font-size:14px; font-weight:700; text-decoration:none; font-family:'Vazirmatn',sans-serif;
+    transition:all 0.25s; box-shadow:0 4px 16px rgba(200,134,10,0.35);
+  }
+  .btn-primary:hover { background:#d4920f; transform:translateY(-2px); box-shadow:0 6px 24px rgba(200,134,10,0.45); }
+  .btn-secondary {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.85);
+    border:1px solid rgba(255,255,255,0.2); padding:14px 28px; border-radius:8px;
+    font-size:14px; font-weight:600; text-decoration:none; font-family:'Vazirmatn',sans-serif;
+    transition:all 0.25s;
+  }
+  .btn-secondary:hover { background:rgba(255,255,255,0.15); transform:translateY(-2px); }
+  .cover-footer { display:flex; justify-content:space-between; align-items:center; padding-top:36px; border-top:1px solid rgba(255,255,255,0.1); }
+  .cover-author .lbl { font-size:11px; color:rgba(255,255,255,0.45); margin-bottom:4px; }
+  .cover-author strong { font-size:17px; color:#fff; display:block; font-weight:700; }
+  .cover-author span { font-size:13px; color:rgba(255,255,255,0.55); }
+  .cover-logo-text { font-size:18px; font-weight:700; color:var(--accent-light); text-align:left; direction:ltr; line-height:1.3; }
+  .cover-logo-text small { display:block; font-size:11px; font-weight:400; color:rgba(255,255,255,0.4); }
+
+  /* ── PAGE ── */
+  .page { max-width:860px; margin:0 auto; padding:56px 64px; }
+
+  /* ── SECTION HEADER ── */
+  .section-header { display:flex; align-items:center; gap:14px; margin-bottom:28px; margin-top:56px; }
+  .section-number { width:38px; height:38px; background:var(--primary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0; }
+  .section-title { font-size:24px; font-weight:700; color:var(--primary); }
+  .section-line { flex:1; height:1px; background:var(--border); }
+
+  /* ── CARD ── */
+  .card { background:var(--card); border-radius:14px; padding:28px 32px; margin-bottom:18px; border:1px solid var(--border); box-shadow:0 2px 12px rgba(0,0,0,0.04); transition:all 0.25s; }
+  .card:hover { box-shadow:0 6px 24px rgba(0,0,0,0.09); transform:translateY(-2px); }
+  .card-title { font-size:16px; font-weight:700; color:var(--primary); margin-bottom:10px; display:flex; align-items:center; gap:10px; }
+  .card-icon { width:30px; height:30px; background:rgba(26,58,92,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+  .card p { color:#3D4B5C; font-size:14.5px; line-height:1.85; }
+  .highlight { background:linear-gradient(135deg,rgba(26,58,92,0.06) 0%,rgba(200,134,10,0.06) 100%); border-right:4px solid var(--accent); border-radius:10px; padding:22px 28px; margin:24px 0; font-size:15px; color:#2A3A4A; line-height:1.85; }
+
+  /* ── SERVICES ── */
+  .services-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .service-card { background:var(--card); border-radius:12px; padding:24px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(0,0,0,0.04); transition:all 0.25s; }
+  .service-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(26,58,92,0.12); border-color:var(--primary); }
+  .service-icon { font-size:26px; margin-bottom:12px; }
+  .service-title { font-size:15px; font-weight:700; color:var(--primary); margin-bottom:8px; }
+  .service-desc { font-size:13.5px; color:#4A5568; line-height:1.75; }
+
+  /* ── ROADMAP ── */
+  .roadmap { position:relative; padding-right:28px; }
+  .roadmap::before { content:''; position:absolute; right:14px; top:20px; bottom:20px; width:2px; background:linear-gradient(to bottom,var(--primary),var(--accent)); border-radius:2px; }
+  .roadmap-phase { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:26px 28px; margin-bottom:22px; position:relative; box-shadow:0 2px 10px rgba(0,0,0,0.04); transition:all 0.25s; }
+  .roadmap-phase:hover { transform:translateX(-4px); box-shadow:0 6px 24px rgba(0,0,0,0.09); }
+  .roadmap-phase::before { content:''; position:absolute; right:-37px; top:28px; width:12px; height:12px; border-radius:50%; background:var(--primary); border:3px solid var(--surface); box-shadow:0 0 0 2px var(--primary); }
+  .roadmap-phase-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .phase-label { font-size:11px; font-weight:700; color:var(--accent); letter-spacing:0.06em; background:rgba(200,134,10,0.1); padding:3px 12px; border-radius:12px; }
+  .phase-time { font-size:12px; color:var(--muted); font-weight:500; }
+  .phase-title { font-size:17px; font-weight:700; color:var(--primary); margin-bottom:12px; }
+  .task-list { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; }
+  .task-list li { font-size:13.5px; color:#3A4A5C; display:flex; align-items:flex-start; gap:8px; line-height:1.6; }
+  .task-list li::before { content:'✓'; color:var(--green); font-weight:700; font-size:12px; flex-shrink:0; margin-top:2px; }
+
+  /* ── KPI ── */
+  .kpi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0; }
+  .kpi-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 18px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.04); transition:all 0.25s; }
+  .kpi-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(26,58,92,0.1); border-color:var(--accent); }
+  .kpi-num { font-size:34px; font-weight:800; color:var(--primary); line-height:1; margin-bottom:6px; }
+  .kpi-num span { font-size:20px; color:var(--accent); }
+  .kpi-label { font-size:12px; color:var(--muted); font-weight:500; line-height:1.4; }
+
+  /* ── WHY ── */
+  .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .why-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px 20px; box-shadow:0 2px 8px rgba(0,0,0,0.04); text-align:center; transition:all 0.25s; }
+  .why-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(26,58,92,0.1); }
+  .why-icon { font-size:30px; margin-bottom:12px; }
+  .why-title { font-size:14px; font-weight:700; color:var(--primary); margin-bottom:8px; }
+  .why-desc { font-size:13px; color:#4A5568; line-height:1.7; }
+
+  /* ── CONTACT BAR ── */
+  .contact-bar { background:linear-gradient(135deg,var(--primary),#0D2E3A); color:white; padding:32px 64px; display:flex; justify-content:space-between; align-items:center; }
+  .contact-bar .item { text-align:center; }
+  .contact-bar .item .lbl { font-size:10px; color:rgba(255,255,255,0.45); margin-bottom:4px; }
+  .contact-bar .item .val { font-size:14px; font-weight:600; color:#fff; }
+  .contact-bar a { color:var(--accent-light); text-decoration:none; transition:color 0.2s; }
+  .contact-bar a:hover { color:#fff; text-decoration:underline; }
+
+  /* ── PDF BUTTON ── */
+  .pdf-btn { position:fixed; bottom:28px; left:28px; z-index:200; background:var(--accent); color:white; border:none; border-radius:50px; padding:14px 22px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 4px 20px rgba(200,134,10,0.4); display:flex; align-items:center; gap:8px; transition:all 0.25s; font-family:'Vazirmatn',sans-serif; }
+  .pdf-btn:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(200,134,10,0.5); }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.6s ease,transform 0.6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:0.1s; }
+  .reveal-delay-2 { transition-delay:0.2s; }
+  .reveal-delay-3 { transition-delay:0.3s; }
+
+  @media print {
+    .navbar,.pdf-btn { display:none !important; }
+    body { background:#F7F4EF !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    .cover { padding-top:64px !important; min-height:auto !important; page-break-after:avoid !important; break-after:avoid !important; }
+    .page { padding:40px 48px !important; }
+    .reveal { opacity:1 !important; transform:none !important; }
+    * { page-break-inside:avoid !important; break-inside:avoid !important; page-break-after:avoid !important; break-after:avoid !important; page-break-before:avoid !important; break-before:avoid !important; }
+    a { color:inherit !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <a href="#cover" class="navbar-brand">Synergy Minds · پروپوزال</a>
+  <ul class="navbar-links">
+    <li><a href="#about">کنفرانس</a></li>
+    <li><a href="#services">سرویس‌ها</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#kpi">اهداف</a></li>
+    <li><a href="#why">چرا من؟</a></li>
+    <li><a href="https://www.synergyminds.net/form/registration" target="_blank" class="navbar-cta">ثبت‌نام ↗</a></li>
+  </ul>
+</nav>
+
+<!-- ── COVER ── -->
+<section class="cover" id="cover">
+  <div class="cover-top">
+    <div class="cover-badge">پروپوزال همکاری ۱۴۰۵</div>
+    <div class="cover-event-label">Synergy Minds International Conference<br>Trembesi Hotel · Tangerang, Indonesia<br>Nov. 24–26, 2026</div>
+  </div>
+  <div class="cover-main">
+    <div class="cover-eyebrow">LinkedIn Growth & Content Strategy</div>
+    <div class="cover-title">رشد دیجیتال<br><span>Synergy Minds</span></div>
+    <div class="cover-subtitle">استراتژی محتوا، رشد لینکدین و افزایش ثبت‌نام کنفرانس بین‌المللی</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="label">مشاور پروژه</div><div class="value">مهسا بهزادی</div></div>
+      <div class="cover-meta-item"><div class="label">حوزه تخصصی</div><div class="value">LinkedIn & Digital Marketing</div></div>
+      <div class="cover-meta-item"><div class="label">تجربه در کنفرانس</div><div class="value">۴ سال</div></div>
+    </div>
+    <div class="cover-buttons">
+      <a href="https://www.synergyminds.net/form/registration" target="_blank" class="btn-primary">🎟 ثبت‌نام در کنفرانس</a>
+      <a href="https://www.synergyminds.net/" target="_blank" class="btn-secondary">🌐 سایت Synergy Minds</a>
+      <a href="https://www.linkedin.com/company/synergy-minds-event/" target="_blank" class="btn-secondary">💼 لینکدین کنفرانس</a>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div class="cover-author">
+      <div class="lbl">تهیه‌شده توسط</div>
+      <strong>مهسا بهزادی</strong>
+      <span>مشاور استراتژی دیجیتال · <a href="https://www.linkedin.com/in/mahsa-behzadii" target="_blank" style="color:var(--accent-light);text-decoration:none;">linkedin.com/in/mahsa-behzadii</a></span>
+    </div>
+    <div class="cover-logo-text">
+      <a href="https://www.synergyminds.net/" target="_blank" style="color:var(--accent-light);text-decoration:none;">SYNERGY MINDS</a>
+      <small>Where Research Meets the Real World</small>
+    </div>
+  </div>
+</section>
+
+<!-- ── BODY ── -->
+<div class="page">
+
+  <div id="about" class="section-header reveal">
+    <div class="section-number">۱</div>
+    <div class="section-title">درباره Synergy Minds</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="card reveal reveal-delay-1">
+    <p>Synergy Minds یک رویداد بین‌المللی با محوریت پُل زدن میان پژوهش و صنعت است. این کنفرانس پژوهشگران، استارتاپ‌ها، شرکت‌ها و سرمایه‌گذاران را در کنار هم جمع می‌کند. رویداد در تاریخ ۲۴ تا ۲۶ نوامبر ۲۰۲۶ در <a href="https://www.synergyminds.net/venue" target="_blank" style="color:var(--primary);font-weight:600;">هتل ترمبسی، تانگرانگ، اندونزی</a> برگزار می‌شود.</p>
+  </div>
+  <div class="highlight reveal reveal-delay-2">
+    🎯 <strong>هدف اصلی من در این پروژه:</strong> افزایش دیده‌شدن Synergy Minds در لینکدین، جذب مخاطبان هدف بین‌المللی و تبدیل آن‌ها به ثبت‌نام‌کننده واقعی — با استراتژی محتوای متمرکز و داده‌محور.
+  </div>
+
+  <div id="services" class="section-header reveal">
+    <div class="section-number">۲</div>
+    <div class="section-title">ارزش پیشنهادی من</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1"><div class="service-icon">📢</div><div class="service-title">محتوای لینکدین هدفمند</div><div class="service-desc">تولید پست، کروسل و مقالات تخصصی بر اساس داده‌های ارائه‌شده — بهینه‌شده برای الگوریتم لینکدین</div></div>
+    <div class="service-card reveal reveal-delay-2"><div class="service-icon">🎨</div><div class="service-title">طراحی بصری پوستر</div><div class="service-desc">ساخت پوسترهای حرفه‌ای برای معرفی سخنرانان، موضوعات و اعلان‌های مهم — با هویت بصری یکپارچه</div></div>
+    <div class="service-card reveal reveal-delay-3"><div class="service-icon">📊</div><div class="service-title">تحلیل و بهینه‌سازی</div><div class="service-desc">رصد مستمر عملکرد محتوا و تنظیم استراتژی بر اساس نتایج — با گزارش ماهانه شفاف</div></div>
+    <div class="service-card reveal reveal-delay-1"><div class="service-icon">🌐</div><div class="service-title">پشتیبانی AI-Assisted</div><div class="service-desc">استفاده هوشمند از ابزارهای هوش مصنوعی برای تولید محتوای انگلیسی دقیق، با نظارت و ویرایش انسانی</div></div>
+  </div>
+
+  <div id="roadmap" class="section-header reveal">
+    <div class="section-number">۳</div>
+    <div class="section-title">Roadmap اجرایی</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="roadmap">
+    <div class="roadmap-phase reveal reveal-delay-1">
+      <div class="roadmap-phase-header"><span class="phase-label">فاز ۱</span><span class="phase-time">هفته ۱–۲ · خرداد ۱۴۰۵</span></div>
+      <div class="phase-title">🔍 آنالیز و پایه‌گذاری</div>
+      <ul class="task-list">
+        <li>بررسی وضعیت فعلی صفحه لینکدین</li><li>آنالیز رقبا و کنفرانس‌های مشابه</li>
+        <li>تعریف مخاطب هدف (Buyer Persona)</li><li>بهینه‌سازی بیو و هدر صفحه</li>
+        <li>تدوین تقویم محتوایی ۵ ماهه</li><li>تعیین هشتگ‌های تخصصی</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase reveal reveal-delay-1">
+      <div class="roadmap-phase-header"><span class="phase-label">فاز ۲</span><span class="phase-time">هفته ۳–۸ | تیر–مرداد</span></div>
+      <div class="phase-title">🚀 آغاز تولید و انتشار محتوا</div>
+      <ul class="task-list">
+        <li>معرفی سخنرانان (Speaker Spotlight)</li><li>معرفی موضوعات کنفرانس</li>
+        <li>پوسترهای اعلانی و بصری</li><li>محتوای آموزشی مرتبط با نوآوری</li>
+        <li>اینفوگرافیک‌های آماری جذاب</li><li>پست‌های تعاملی (نظرسنجی، سوال)</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase reveal reveal-delay-1">
+      <div class="roadmap-phase-header"><span class="phase-label">فاز ۳</span><span class="phase-time">هفته ۹–۱۶ | شهریور–مهر</span></div>
+      <div class="phase-title">📈 تشدید کمپین ثبت‌نام</div>
+      <ul class="task-list">
+        <li>Countdown posts به ثبت‌نام</li><li>Early Bird و مزایای شرکت</li>
+        <li>معرفی اسپانسرها و شرکا</li><li>محتوای Behind-the-Scenes</li>
+        <li>Testimonial از شرکت‌کنندگان قبلی</li><li>ویدیو تیزر رویداد</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase reveal reveal-delay-1">
+      <div class="roadmap-phase-header"><span class="phase-label">فاز ۴</span><span class="phase-time">هفته ۱۷–۲۲ | آبان</span></div>
+      <div class="phase-title">🎯 مرحله نهایی — Before & During Event</div>
+      <ul class="task-list">
+        <li>آخرین فراخوان ثبت‌نام</li><li>اطلاعیه‌های لجستیکی</li>
+        <li>پوشش زنده رویداد (Live Updates)</li><li>محتوای حین برگزاری</li>
+        <li>Post-event highlights</li><li>گزارش نهایی عملکرد</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="kpi" class="section-header reveal">
+    <div class="section-number">۴</div>
+    <div class="section-title">اهداف قابل اندازه‌گیری (KPIs)</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card reveal reveal-delay-1"><div class="kpi-num">+۷۰۰<span></span></div><div class="kpi-label">هدف تعداد فالوور تا روز رویداد</div></div>
+    <div class="kpi-card reveal reveal-delay-2"><div class="kpi-num">۵–۸<span>%</span></div><div class="kpi-label">نرخ تعامل هدف در هر پست</div></div>
+    <div class="kpi-card reveal reveal-delay-3"><div class="kpi-num">+۳۰<span>%</span></div><div class="kpi-label">رشد تخمینی ترافیک به صفحه ثبت‌نام</div></div>
+    <div class="kpi-card reveal reveal-delay-1"><div class="kpi-num">۳–۴<span>/هفته</span></div><div class="kpi-label">پست منظم و متنوع هفتگی</div></div>
+    <div class="kpi-card reveal reveal-delay-2"><div class="kpi-num">۱۵<span>+</span></div><div class="kpi-label">پوستر طراحی‌شده در طول کمپین</div></div>
+    <div class="kpi-card reveal reveal-delay-3"><div class="kpi-num">۱۰۰<span>%</span></div><div class="kpi-label">گزارش‌دهی ماهانه شفاف</div></div>
+  </div>
+
+  <div id="why" class="section-header reveal">
+    <div class="section-number">۵</div>
+    <div class="section-title">چرا مهسا بهزادی؟</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal reveal-delay-1"><div class="why-icon">🏆</div><div class="why-title">سابقه در حوزه کنفرانس</div><div class="why-desc">۴ سال سابقه در حمایت از رویدادهای علمی و تخصصی با تمرکز بر محتوای دیجیتال</div></div>
+    <div class="why-card reveal reveal-delay-2"><div class="why-icon">🌍</div><div class="why-title">همکاری راحت از راه دور</div><div class="why-desc">آمادگی برای همکاری کاملاً ریموت با تیم رویداد — محتوا بر اساس داده‌های شما آماده می‌شود</div></div>
+    <div class="why-card reveal reveal-delay-3"><div class="why-icon">⚡</div><div class="why-title">رویکرد AI-Augmented</div><div class="why-desc">استفاده از ابزارهای AI برای کمک به تولید محتوای انگلیسی، با بازبینی دقیق انسانی در هر مرحله</div></div>
+  </div>
+
+</div>
+
+<!-- ── CONTACT BAR ── -->
+<div class="contact-bar">
+  <div class="item"><div class="lbl">مشاور</div><div class="val">مهسا بهزادی</div></div>
+  <div class="item"><div class="lbl">لینکدین</div><div class="val"><a href="https://www.linkedin.com/in/mahsa-behzadii" target="_blank">linkedin.com/in/mahsa-behzadii</a></div></div>
+  <div class="item"><div class="lbl">کنفرانس</div><div class="val"><a href="https://www.synergyminds.net/" target="_blank">synergyminds.net</a></div></div>
+  <div class="item"><div class="lbl">ثبت‌نام</div><div class="val"><a href="https://www.synergyminds.net/form/registration" target="_blank">ثبت‌نام کنید ↗</a></div></div>
+</div>
+
+<!-- ── PDF BUTTON ── -->
+<button class="pdf-btn" onclick="printAsPDF()">🖨 ذخیره به PDF</button>
+
+<div id="pdf-instructions" style="display:none;position:fixed;inset:0;background:rgba(13,27,42,0.85);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:16px;padding:40px 48px;max-width:480px;font-family:'Vazirmatn',sans-serif;text-align:center;direction:rtl;">
+    <div style="font-size:32px;margin-bottom:16px;">🖨</div>
+    <h3 style="font-size:20px;font-weight:700;color:#1A3A5C;margin-bottom:12px;">ذخیره به PDF</h3>
+    <p style="font-size:14px;color:#4A5568;line-height:1.7;margin-bottom:8px;">در پنجره چاپ که باز می‌شود:</p>
+    <ol style="font-size:14px;color:#4A5568;line-height:2;text-align:right;margin-bottom:24px;padding-left:20px;">
+      <li>مقصد را روی <strong>Save as PDF</strong> بذار</li>
+      <li>سایز کاغذ را <strong>A3</strong> یا <strong>A4</strong> انتخاب کن</li>
+      <li>حاشیه‌ها را روی <strong>None</strong> بذار</li>
+      <li>✅ گزینه <strong>Background graphics</strong> را فعال کن</li>
+    </ol>
+    <button onclick="document.getElementById('pdf-instructions').style.display='none'; setTimeout(()=>window.print(), 100);" style="background:#C8860A;color:white;border:none;border-radius:8px;padding:12px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Vazirmatn',sans-serif;">باز کردن پنجره چاپ ←</button>
+    <button onclick="document.getElementById('pdf-instructions').style.display='none';" style="background:none;border:none;color:#6B7A8D;font-size:13px;cursor:pointer;margin-top:12px;display:block;width:100%;font-family:'Vazirmatn',sans-serif;">انصراف</button>
+  </div>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function printAsPDF() {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    const modal = document.getElementById('pdf-instructions');
+    modal.style.display = 'flex';
+  }
+
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  });
+</script>
+</body>
+</html>
