@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Audit & Data Request — Synergy Minds</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D1B2A; --primary: #1A3A5C; --accent: #C8860A;
+    --accent-light: #F5C842; --surface: #F7F4EF; --card: #FFFFFF;
+    --muted: #6B7A8D; --border: #DDD8CF; --red: #B5453A; --green: #1E6B4A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.75; }
+
+  /* NAVBAR */
+  .navbar { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(13,27,42,0.97); backdrop-filter: blur(12px); display:flex; justify-content:space-between; align-items:center; padding:0 48px; height:56px; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .navbar-brand { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; color:var(--accent-light); text-decoration:none; }
+  .navbar-links { display:flex; gap:4px; list-style:none; }
+  .navbar-links a { color:rgba(255,255,255,0.65); text-decoration:none; font-size:13px; font-weight:500; padding:6px 14px; border-radius:20px; transition:all .2s; }
+  .navbar-links a:hover { color:#fff; background:rgba(255,255,255,0.1); }
+
+  /* HERO */
+  .hero { background: linear-gradient(145deg, #0D1B2A 0%, #1A3A5C 55%, #0D2E1A 100%); color:white; padding:120px 72px 64px; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-120px; right:-120px; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle, rgba(200,134,10,0.18) 0%, transparent 70%); pointer-events:none; }
+  .hero::after { content:''; position:absolute; bottom:-100px; left:-100px; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle, rgba(245,200,66,0.10) 0%, transparent 70%); pointer-events:none; }
+  .hero-badge { display:inline-block; background:rgba(200,134,10,0.2); border:1px solid var(--accent); color:var(--accent-light); padding:6px 18px; border-radius:20px; font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:24px; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:46px; font-weight:800; line-height:1.15; margin-bottom:16px; max-width:680px; }
+  .hero h1 span { color:var(--accent-light); }
+  .hero p.lead { font-size:17px; color:rgba(255,255,255,0.72); max-width:600px; line-height:1.7; margin-bottom: 32px; }
+  .hero-divider { width:60px; height:3px; background:var(--accent); border-radius:2px; margin-top: 8px; }
+  .hero-quicklinks { display:flex; gap:12px; margin-top:32px; flex-wrap:wrap; position:relative; z-index:2; }
+  .hero-quicklink { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.85); padding:10px 18px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; transition:all .25s; }
+  .hero-quicklink:hover { background:rgba(200,134,10,0.22); border-color:var(--accent); transform:translateY(-2px); }
+
+  .page { max-width:880px; margin:0 auto; padding:56px 64px; }
+
+  .section-header { display:flex; align-items:center; gap:14px; margin-bottom:28px; margin-top:64px; }
+  .section-tag { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:5px 14px; border-radius:20px; flex-shrink:0; }
+  .tag-issue { background:rgba(181,69,58,0.1); color:var(--red); }
+  .tag-design { background:rgba(200,134,10,0.1); color:var(--accent); }
+  .tag-structure { background:rgba(26,58,92,0.1); color:var(--primary); }
+  .tag-data { background:rgba(30,107,74,0.1); color:var(--green); }
+  .section-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:700; color:var(--primary); }
+  .section-line { flex:1; height:1px; background:var(--border); }
+  .section-intro { color:#4A5568; font-size:14.5px; margin-bottom:24px; max-width:680px; }
+
+  /* ISSUE CARDS */
+  .issue-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 28px; margin-bottom:16px; box-shadow:0 2px 12px rgba(0,0,0,0.04); transition:all .25s; position:relative; }
+  .issue-card:hover { box-shadow:0 6px 24px rgba(0,0,0,0.08); transform:translateY(-2px); }
+  .issue-card.critical { border-right:4px solid var(--red); }
+  .issue-num { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--primary); color:white; font-size:12px; font-weight:700; margin-right:10px; flex-shrink:0; }
+  .issue-head { display:flex; align-items:center; margin-bottom:10px; }
+  .issue-title { font-size:15.5px; font-weight:700; color:var(--ink); }
+  .issue-badge { margin-left:auto; font-size:10px; font-weight:700; padding:3px 10px; border-radius:10px; text-transform:uppercase; letter-spacing:0.04em; }
+  .badge-critical { background:rgba(181,69,58,0.12); color:var(--red); }
+  .badge-medium { background:rgba(200,134,10,0.12); color:var(--accent); }
+  .issue-body { font-size:13.8px; color:#4A5568; line-height:1.75; padding-right:36px; }
+  .issue-fix { margin-top:10px; padding:12px 16px; background:rgba(30,107,74,0.06); border-radius:8px; font-size:13px; color:var(--green); padding-right: 16px; }
+  .issue-fix strong { color:var(--green); }
+
+  /* SCREENSHOT REF */
+
+  /* DATA REQUEST */
+  .data-group { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:26px 28px; margin-bottom:18px; box-shadow:0 2px 12px rgba(0,0,0,0.04); transition:all .25s; }
+  .data-group:hover { box-shadow:0 6px 24px rgba(0,0,0,0.08); transform:translateY(-2px); }
+  .data-group-title { font-size:16px; font-weight:700; color:var(--primary); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+  .data-group-icon { width:32px; height:32px; background:rgba(30,107,74,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+  .data-list { list-style:none; }
+  .data-list li { font-size:13.8px; color:#3D4B5C; padding:8px 0; border-top:1px solid var(--border); display:flex; align-items:flex-start; gap:10px; }
+  .data-list li:first-child { border-top:none; }
+  .data-list li::before { content:'○'; color:var(--green); font-size:10px; margin-top:5px; flex-shrink:0; }
+  .data-priority { font-size:10px; font-weight:700; padding:2px 8px; border-radius:8px; margin-left:auto; flex-shrink:0; white-space:nowrap; }
+  .priority-high { background:rgba(181,69,58,0.1); color:var(--red); }
+  .priority-med { background:rgba(200,134,10,0.1); color:var(--accent); }
+
+  /* SUMMARY BANNER */
+  .summary-banner { background:linear-gradient(135deg, rgba(26,58,92,0.06) 0%, rgba(200,134,10,0.06) 100%); border-right:4px solid var(--accent); border-radius:10px; padding:22px 28px; margin:24px 0; font-size:14.5px; color:#2A3A4A; line-height:1.8; }
+
+  .footer-bar { background:linear-gradient(135deg, var(--primary), #0D2E3A); color:white; padding:32px 64px; text-align:center; }
+  .footer-bar p { font-size:13.5px; color:rgba(255,255,255,0.7); }
+  .footer-bar strong { color:var(--accent-light); }
+
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  @media print {
+    .navbar { display:none; }
+    .hero { padding-top:60px; }
+    * { page-break-inside:avoid; }
+    .reveal { opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="#top" class="navbar-brand">Synergy Minds · LinkedIn Audit</a>
+  <ul class="navbar-links">
+    <li><a href="#text-issues">Text</a></li>
+    <li><a href="#design-issues">Design</a></li>
+    <li><a href="#structure-issues">Structure</a></li>
+    <li><a href="#data-needed">Data Needed</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-badge">Page Audit · June 2026</div>
+  <h1>LinkedIn Page Review <span>& Data Request</span></h1>
+  <p class="lead">A review of the current Synergy Minds LinkedIn presence, with specific fixes for text, visual design, and structure — plus the information needed to build next month's content calendar.</p>
+  <div class="hero-divider"></div>
+  <div class="hero-quicklinks">
+    <a href="#text-issues" class="hero-quicklink">📝 Text Issues</a>
+    <a href="#design-issues" class="hero-quicklink">🎨 Design Issues</a>
+    <a href="#structure-issues" class="hero-quicklink">🧩 Structure Issues</a>
+    <a href="#data-needed" class="hero-quicklink">📋 Data Needed</a>
+  </div>
+</section>
+
+<div class="page">
+
+  <div class="summary-banner reveal">
+    📋 This review is based on the current page (85 followers, recent speaker-announcement posts) and is meant to support — not criticize — what's already in motion. Most of these are quick fixes that will noticeably improve how the page performs once applied.
+  </div>
+
+  <!-- TEXT ISSUES -->
+  <div class="section-header reveal" id="text-issues">
+    <span class="section-tag tag-issue">01</span>
+    <div class="section-title">Text & Copy Issues</div>
+    <div class="section-line"></div>
+  </div>
+  <p class="section-intro reveal">Observed across recent speaker-announcement and update posts.</p>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">1</span><span class="issue-title">Repetitive opening line</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">Every speaker post opens with the same phrase: <em>"We are excited to welcome..."</em> The algorithm and readers both notice repeated patterns, which lowers engagement over time.
+      <div class="issue-fix"><strong>Fix:</strong> Rotate 4–5 opening hooks (a question, a stat, a bold claim) so each post feels fresh.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">2</span><span class="issue-title">No clear call-to-action</span><span class="issue-badge badge-critical">Critical</span></div>
+    <div class="issue-body">Posts end with a link but rarely invite a specific action — no question, no comment prompt, no direct push to register.
+      <div class="issue-fix"><strong>Fix:</strong> Close every post with one explicit action: "Comment your research area below" or "Tap Register to save your seat."</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">3</span><span class="issue-title">Speaker bios lack a hook</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">Speaker posts list name and university only — no reason given for why this person or their work matters to the reader.
+      <div class="issue-fix"><strong>Fix:</strong> Add one sentence on their specific expertise or achievement (this is one of the data points requested below).</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal critical">
+    <div class="issue-head"><span class="issue-num">4</span><span class="issue-title">Too many hashtags per post</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">Some posts carry 7–8 hashtags. LinkedIn's current best practice for 2026 is 3–5 targeted hashtags — more than that reads as spam to the algorithm and to readers.
+      <div class="issue-fix"><strong>Fix:</strong> Standardize on 3–5 hashtags per post, rotated by topic.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal critical">
+    <div class="issue-head"><span class="issue-num">5</span><span class="issue-title">Mass-tagging dozens of universities</span><span class="issue-badge badge-critical">Critical</span></div>
+    <div class="issue-body">Several posts tag 30+ university names in a single block of text. This reads as a spam pattern to both LinkedIn's algorithm and human readers, and actively hurts reach.
+      <div class="issue-fix"><strong>Fix:</strong> Tag at most 3–5 directly relevant partners per post; move the full partner list to a dedicated "Our Network" post or the company page's featured section.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">6</span><span class="issue-title">Announcement posts lack context</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">The proceedings-published post is a single dry line with no explanation of why it matters or what readers should feel about it.
+      <div class="issue-fix"><strong>Fix:</strong> Add 1–2 sentences of context — what this achievement means for the conference's credibility.</div>
+    </div>
+  </div>
+
+  <!-- DESIGN ISSUES -->
+  <div class="section-header reveal" id="design-issues">
+    <span class="section-tag tag-design">02</span>
+    <div class="section-title">Poster & Visual Design Issues</div>
+    <div class="section-line"></div>
+  </div>
+  <p class="section-intro reveal">Observed in speaker-announcement and partnership graphics.</p>
+
+  <div class="issue-card reveal critical">
+    <div class="issue-head"><span class="issue-num">1</span><span class="issue-title">Reversed date — factual error</span><span class="issue-badge badge-critical">Critical</span></div>
+    <div class="issue-body">One poster displays the conference date as <strong>"November 2026 26–24"</strong> — day order is reversed. This needs to be corrected and the post edited immediately, since an incorrect date directly confuses potential registrants.
+      <div class="issue-fix"><strong>Fix:</strong> Correct to "November 24–26, 2026" and edit the live post.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">2</span><span class="issue-title">Excess empty space around QR code</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">Speaker posters leave large unused margins around the photo and QR code area, making the layout feel unfinished.
+      <div class="issue-fix"><strong>Fix:</strong> Tighten the layout — fill the space with a short quote, topic tag, or session time instead of empty margin.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">3</span><span class="issue-title">Partner logos too small to read</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">Partner logos (Novalink, ITATS, SciTech, SCIONS) are compressed into one tiny row at the bottom of posters — illegible on mobile screens, where most LinkedIn traffic happens.
+      <div class="issue-fix"><strong>Fix:</strong> Increase logo size or move partner logos to a dedicated "supported by" graphic shown less frequently.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">4</span><span class="issue-title">No consistent color identity</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">Each poster uses a different color mood (the dotted blue-purple gradient doesn't clearly tie back to a single brand palette), so the page doesn't build visual recognition over time.
+      <div class="issue-fix"><strong>Fix:</strong> Lock in 1 primary color + 1 accent color and reuse them on every graphic this month.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">5</span><span class="issue-title">No visual hierarchy in speaker cards</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">Speaker name, title, and university all appear in similar weight and size — nothing guides the eye to what matters most first.
+      <div class="issue-fix"><strong>Fix:</strong> Make the speaker's name largest and boldest, with title/university in a clearly secondary size.</div>
+    </div>
+  </div>
+
+  <!-- STRUCTURE ISSUES -->
+  <div class="section-header reveal" id="structure-issues">
+    <span class="section-tag tag-structure">03</span>
+    <div class="section-title">Content Structure Issues</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">1</span><span class="issue-title">No recognizable post series</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">Speaker announcements appear one-off, with no numbering or series identity (e.g. "Speaker Spotlight #1") that would build anticipation for the next one.
+      <div class="issue-fix"><strong>Fix:</strong> Brand the series visually and in text — same template, sequential numbering.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">2</span><span class="issue-title">No educational or insight content</span><span class="issue-badge badge-medium">Medium</span></div>
+    <div class="issue-body">All posts are purely announcements. Nothing teaches, explains a trend, or gives the audience a reason to follow the page if they aren't already attending.
+      <div class="issue-fix"><strong>Fix:</strong> Add research/innovation insight posts that earn attention on their own, then connect back to the conference.</div>
+    </div>
+  </div>
+
+  <div class="issue-card reveal">
+    <div class="issue-head"><span class="issue-num">3</span><span class="issue-title">Registration CTA appears only once</span><span class="issue-badge badge-critical">Critical</span></div>
+    <div class="issue-body">Across the reviewed posts, a direct registration link appeared in only one post. Most visitors will never see it.
+      <div class="issue-fix"><strong>Fix:</strong> Include the registration link (in the first comment, to protect reach) on every post going forward.</div>
+    </div>
+  </div>
+
+  <!-- DATA NEEDED -->
+  <div class="section-header reveal" id="data-needed">
+    <span class="section-tag tag-data">04</span>
+    <div class="section-title">Information Needed From the Team</div>
+    <div class="section-line"></div>
+  </div>
+  <p class="section-intro reveal">To build next month's content calendar with real, accurate content (not placeholders), the following is needed from the organizing team.</p>
+
+  <div class="data-group reveal">
+    <div class="data-group-title"><div class="data-group-icon">🎤</div>Speakers</div>
+    <ul class="data-list">
+      <li>Full name, title, and university/company for each confirmed speaker this month<span class="data-priority priority-high">High</span></li>
+      <li>One sentence on each speaker's specific expertise or notable achievement<span class="data-priority priority-high">High</span></li>
+      <li>High-resolution headshot (min. 500×500px) for each speaker<span class="data-priority priority-high">High</span></li>
+    </ul>
+  </div>
+
+  <div class="data-group reveal">
+    <div class="data-group-title"><div class="data-group-icon">📚</div>Conference Topics & Tracks</div>
+    <ul class="data-list">
+      <li>Clear 2–3 sentence description of each track (Main Conference, Innovation Competition, Exhibition)<span class="data-priority priority-high">High</span></li>
+      <li>Key research themes being covered, to build insight content that ties back to the conference<span class="data-priority priority-med">Medium</span></li>
+    </ul>
+  </div>
+
+  <div class="data-group reveal">
+    <div class="data-group-title"><div class="data-group-icon">🤝</div>Partners & Sponsors</div>
+    <ul class="data-list">
+      <li>Final partner/sponsor list with high-resolution logos (transparent PNG or vector)<span class="data-priority priority-med">Medium</span></li>
+      <li>Any new partner being announced this month<span class="data-priority priority-med">Medium</span></li>
+    </ul>
+  </div>
+
+  <div class="data-group reveal">
+    <div class="data-group-title"><div class="data-group-icon">🎟</div>Registration</div>
+    <ul class="data-list">
+      <li>Final, direct registration link<span class="data-priority priority-high">High</span></li>
+      <li>Early Bird discount status — active until when, and how much<span class="data-priority priority-high">High</span></li>
+      <li>Remaining seats, if a sense of urgency is appropriate to communicate<span class="data-priority priority-med">Medium</span></li>
+    </ul>
+  </div>
+
+  <div class="data-group reveal">
+    <div class="data-group-title"><div class="data-group-icon">🎨</div>Brand Assets</div>
+    <ul class="data-list">
+      <li>Official Synergy Minds logo file, high resolution, transparent background<span class="data-priority priority-high">High</span></li>
+      <li>Any official brand colors or fonts already defined<span class="data-priority priority-med">Medium</span></li>
+    </ul>
+  </div>
+
+  <div class="data-group reveal">
+    <div class="data-group-title"><div class="data-group-icon">🎬</div>Additional Material</div>
+    <ul class="data-list">
+      <li>Short teaser video or footage from last year's event, if available<span class="data-priority priority-med">Medium</span></li>
+      <li>Testimonials or quotes from past attendees<span class="data-priority priority-med">Medium</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="footer-bar">
+  <p>Prepared by <strong>Mahsa Behzadi</strong> · LinkedIn & Content Strategy for Synergy Minds</p>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
