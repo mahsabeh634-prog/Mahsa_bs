@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقویم محتوایی لینکدین — Synergy Minds</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D1B2A; --primary: #1A3A5C; --accent: #C8860A;
+    --accent-light: #F5C842; --surface: #F7F4EF; --card: #FFFFFF;
+    --muted: #6B7A8D; --border: #DDD8CF; --green: #1E6B4A; --teal: #0E5F61;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Vazirmatn',sans-serif; background:var(--surface); color:var(--ink); font-size:15px; line-height:1.85; }
+
+  /* NAVBAR */
+  .navbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(13,27,42,0.97); backdrop-filter:blur(12px); display:flex; justify-content:space-between; align-items:center; padding:0 48px; height:56px; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .navbar-brand { font-size:15px; font-weight:700; color:var(--accent-light); text-decoration:none; }
+  .navbar-links { display:flex; gap:4px; list-style:none; }
+  .navbar-links a { color:rgba(255,255,255,0.65); text-decoration:none; font-size:13px; font-weight:500; padding:6px 14px; border-radius:20px; transition:all .2s; }
+  .navbar-links a:hover { color:#fff; background:rgba(255,255,255,0.1); }
+  .navbar-cta { background:var(--accent) !important; color:white !important; font-weight:600 !important; }
+  .navbar-cta:hover { background:#d4920f !important; }
+
+  /* HERO */
+  .hero { background:linear-gradient(145deg,#0D1B2A 0%,#1A3A5C 55%,#0D2E1A 100%); color:white; padding:120px 72px 64px; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-120px; left:-120px; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle,rgba(200,134,10,0.18) 0%,transparent 70%); pointer-events:none; }
+  .hero::after { content:''; position:absolute; bottom:-100px; right:-100px; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle,rgba(245,200,66,0.10) 0%,transparent 70%); pointer-events:none; }
+  .hero-badge { display:inline-block; background:rgba(200,134,10,0.2); border:1px solid var(--accent); color:var(--accent-light); padding:6px 18px; border-radius:20px; font-size:12px; font-weight:600; margin-bottom:24px; }
+  .hero h1 { font-size:42px; font-weight:800; line-height:1.3; margin-bottom:16px; max-width:680px; }
+  .hero h1 span { color:var(--accent-light); }
+  .hero p.lead { font-size:16px; color:rgba(255,255,255,0.72); max-width:620px; line-height:1.85; margin-bottom:32px; }
+  .hero-divider { width:60px; height:3px; background:var(--accent); border-radius:2px; margin-top:8px; margin-bottom: 32px;}
+  .hero-quicklinks { display:flex; gap:12px; flex-wrap:wrap; position:relative; z-index:2; margin-bottom: 40px;}
+  .hero-quicklink { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.85); padding:10px 18px; border-radius:8px; font-size:13px; font-weight:600; text-decoration:none; transition:all .25s; }
+  .hero-quicklink:hover { background:rgba(200,134,10,0.22); border-color:var(--accent); transform:translateY(-2px); }
+
+  .hero-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; position:relative; z-index:2; }
+  .hero-stat { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:16px 18px; }
+  .hero-stat .num { font-size:22px; font-weight:800; color:var(--accent-light); margin-bottom:2px; }
+  .hero-stat .lbl { font-size:11px; color:rgba(255,255,255,0.5); font-weight:500; }
+
+  .page { max-width:900px; margin:0 auto; padding:56px 64px; }
+
+  .section-header { display:flex; align-items:center; gap:14px; margin-bottom:24px; margin-top:64px; }
+  .section-number { width:38px; height:38px; background:var(--primary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0; }
+  .section-title { font-size:24px; font-weight:700; color:var(--primary); }
+  .section-line { flex:1; height:1px; background:var(--border); }
+  .section-intro { color:#4A5568; font-size:14px; margin-bottom:24px; max-width:700px; }
+
+  /* PILLAR LEGEND */
+  .pillar-legend { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:8px; }
+  .pillar-chip { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; box-shadow:0 2px 10px rgba(0,0,0,0.04); transition:all .25s; }
+  .pillar-chip:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.08); }
+  .pillar-dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-left:8px; }
+  .pillar-name { font-size:13.5px; font-weight:700; color:var(--ink); display:flex; align-items:center; margin-bottom:6px; }
+  .pillar-desc { font-size:12.5px; color:var(--muted); line-height:1.6; }
+  .dot-speaker { background:var(--primary); }
+  .dot-insight { background:var(--teal); }
+  .dot-cta { background:var(--accent); }
+
+  /* WEEK BLOCK */
+  .week-block { margin-bottom:40px; }
+  .week-header { display:flex; align-items:center; justify-content:space-between; background:var(--ink); color:white; border-radius:12px; padding:16px 24px; margin-bottom:18px; }
+  .week-title { font-size:15px; font-weight:700; }
+  .week-dates { font-size:12.5px; color:rgba(255,255,255,0.6); direction:ltr; }
+  .week-focus { font-size:11px; background:rgba(200,134,10,0.25); color:var(--accent-light); padding:4px 12px; border-radius:14px; font-weight:600; }
+
+  /* POST CARD */
+  .post-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:0; margin-bottom:16px; box-shadow:0 2px 12px rgba(0,0,0,0.04); transition:all .25s; overflow:hidden; }
+  .post-card:hover { box-shadow:0 8px 28px rgba(0,0,0,0.09); transform:translateY(-2px); }
+  .post-card-top { display:flex; align-items:center; justify-content:space-between; padding:16px 22px; border-bottom:1px solid var(--border); }
+  .post-day-date { display:flex; align-items:center; gap:12px; }
+  .post-day { font-size:14.5px; font-weight:700; color:var(--ink); }
+  .post-date { font-size:12px; color:var(--muted); direction:ltr; }
+  .post-pillar { font-size:11px; font-weight:700; padding:4px 12px; border-radius:14px; }
+  .pillar-bg-speaker { background:rgba(26,58,92,0.1); color:var(--primary); }
+  .pillar-bg-insight { background:rgba(14,95,97,0.1); color:var(--teal); }
+  .pillar-bg-cta { background:rgba(200,134,10,0.12); color:var(--accent); }
+
+  .post-card-body { padding:20px 22px; }
+  .post-format-row { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .format-tag { font-size:11px; background:var(--surface); border:1px solid var(--border); color:var(--muted); padding:3px 11px; border-radius:8px; font-weight:600; }
+
+  .post-title { font-size:15.5px; font-weight:700; color:var(--ink); margin-bottom:10px; }
+
+  .post-detail-toggle { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--primary); font-weight:600; cursor:pointer; user-select:none; margin-top:6px; }
+  .post-detail-toggle .chev { transition:transform .25s; font-size:11px; }
+  .post-detail-toggle.open .chev { transform:rotate(180deg); }
+
+  .post-detail { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .post-detail.open { max-height:900px; }
+  .post-detail-inner { padding-top:16px; }
+
+  .detail-block { margin-bottom:14px; }
+  .detail-label { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px; }
+  .detail-text { font-size:13.5px; color:#3D4B5C; line-height:1.8; }
+  .detail-text.en { direction:ltr; text-align:left; font-family:'Inter',-apple-system,sans-serif; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+
+  .needs-data-flag { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; background:rgba(181,69,58,0.08); color:#B5453A; padding:5px 12px; border-radius:8px; font-weight:600; margin-top:8px; }
+
+  .cta-line { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--green); font-weight:600; background:rgba(30,107,74,0.06); padding:10px 14px; border-radius:8px; margin-top:10px; }
+
+  /* HIGHLIGHT BOX */
+  .highlight { background:linear-gradient(135deg,rgba(26,58,92,0.06) 0%,rgba(200,134,10,0.06) 100%); border-right:4px solid var(--accent); border-radius:10px; padding:20px 26px; margin:20px 0; font-size:14px; color:#2A3A4A; line-height:1.85; }
+
+  /* KPI STRIP */
+  .kpi-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:20px 0 8px; }
+  .kpi-mini { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 16px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.04); transition:all .25s; }
+  .kpi-mini:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(26,58,92,0.1); }
+  .kpi-mini .num { font-size:24px; font-weight:800; color:var(--primary); }
+  .kpi-mini .lbl { font-size:11px; color:var(--muted); margin-top:4px; }
+
+  /* TIMING TABLE */
+  .timing-table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+  .timing-table th { background:var(--primary); color:white; font-size:12.5px; font-weight:600; padding:12px 16px; text-align:right; }
+  .timing-table td { font-size:13px; padding:12px 16px; border-top:1px solid var(--border); color:#3D4B5C; }
+  .timing-table tr:hover td { background:var(--surface); }
+
+  /* CONTACT BAR */
+  .contact-bar { background:linear-gradient(135deg,var(--primary),#0D2E3A); color:white; padding:32px 64px; display:flex; justify-content:space-between; align-items:center; }
+  .contact-bar .item { text-align:center; }
+  .contact-bar .item .lbl { font-size:10px; color:rgba(255,255,255,0.45); margin-bottom:4px; }
+  .contact-bar .item .val { font-size:14px; font-weight:600; color:#fff; }
+  .contact-bar a { color:var(--accent-light); text-decoration:none; }
+  .contact-bar a:hover { text-decoration:underline; }
+
+  .pdf-btn { position:fixed; bottom:28px; left:28px; z-index:200; background:var(--accent); color:white; border:none; border-radius:50px; padding:14px 22px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 4px 20px rgba(200,134,10,0.4); display:flex; align-items:center; gap:8px; transition:all .25s; font-family:'Vazirmatn',sans-serif; }
+  .pdf-btn:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(200,134,10,0.5); }
+
+  /* COMPARISON CARDS */
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px; }
+  .compare-card { border-radius:14px; padding:22px; box-shadow:0 2px 12px rgba(0,0,0,0.04); transition:all .25s; }
+  .compare-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.09); }
+  .compare-weak { background:var(--card); border:1.5px solid rgba(181,69,58,0.3); }
+  .compare-strong { background:var(--card); border:1.5px solid rgba(30,107,74,0.35); }
+  .compare-label { font-size:13px; font-weight:700; margin-bottom:14px; }
+  .compare-weak .compare-label { color:#B5453A; }
+  .compare-strong .compare-label { color:var(--green); }
+  .compare-why { font-size:12.5px; color:#3D4B5C; line-height:1.8; margin-top:14px; padding-top:14px; border-top:1px dashed var(--border); }
+  .compare-why strong { color:var(--ink); }
+
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns:1fr; }
+  }
+
+  @media print {
+    .navbar,.pdf-btn,.post-detail-toggle { display:none !important; }
+    .hero { padding-top:60px; }
+    .post-detail { max-height:none !important; }
+    .reveal { opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="#top" class="navbar-brand">Synergy Minds · تقویم محتوایی</a>
+  <ul class="navbar-links">
+    <li><a href="#comparison">نمونه مقایسه</a></li>
+    <li><a href="#pillars">محورها</a></li>
+    <li><a href="#week1">هفته ۱</a></li>
+    <li><a href="#week2">هفته ۲</a></li>
+    <li><a href="#week3">هفته ۳</a></li>
+    <li><a href="#week4">هفته ۴</a></li>
+    <li><a href="#kpi">اهداف</a></li>
+    <li><a href="https://www.synergyminds.net/form/registration" target="_blank" class="navbar-cta">ثبت‌نام ↗</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-badge">تقویم محتوایی · ۲۱ ژوئن تا ۱۸ ژوئیه ۲۰۲۶</div>
+  <h1>تقویم محتوایی یک‌ماهه <span>لینکدین Synergy Minds</span></h1>
+  <p class="lead">برنامه دقیق و واقع‌بینانه برای ۴ هفته آینده — ترکیبی از معرفی سخنرانان، محتوای تحلیلی پژوهش و نوآوری، و کمپین ترغیب به ثبت‌نام. هر پست با جزئیات کامل متن انگلیسی، فرمت بصری، و داده مورد نیاز مشخص شده است.</p>
+  <div class="hero-divider"></div>
+  <div class="hero-quicklinks">
+    <a href="#pillars" class="hero-quicklink">🎯 محورهای محتوایی</a>
+    <a href="#week1" class="hero-quicklink">📅 هفته به هفته</a>
+    <a href="#kpi" class="hero-quicklink">📊 اهداف ماه</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">۱۲</div><div class="lbl">پست در کل ماه</div></div>
+    <div class="hero-stat"><div class="num">۳</div><div class="lbl">پست در هفته</div></div>
+    <div class="hero-stat"><div class="num">۴</div><div class="lbl">هفته برنامه‌ریزی‌شده</div></div>
+    <div class="hero-stat"><div class="num">۳</div><div class="lbl">محور محتوایی</div></div>
+  </div>
+</section>
+
+<div class="page">
+
+  <div class="highlight reveal">
+    ⏱ <strong>چرا ۳ پست در هفته؟</strong> با توجه به الگوریتم فعلی لینکدین، صفحات تازه‌کار با فالوور کم (۸۵ نفر) باید روی ثبات و کیفیت تمرکز کنند، نه حجم. ۳ پست در هفته (یکشنبه، سه‌شنبه، پنج‌شنبه) به اندازه کافی است که الگوریتم صفحه را «فعال» تشخیص دهد، بدون این‌که فشار غیرواقعی روی تولید محتوا ایجاد شود.
+  </div>
+
+  <div class="highlight reveal">
+    ✍️ <strong>نکته مهم درباره متن‌های زیر:</strong> متن‌های پیشنهادی در این تقویم، فعلاً بر اساس ساختار صحیح نوشته شده‌اند، اما تا زمانی که جزئیات واقعی سخنرانان (یک جمله درباره تخصص یا دستاورد خاص هر نفر) از تیم کنفرانس برسد، نمی‌توانند کاملاً جذاب و ترغیب‌کننده باشند. بخش «نمونه مقایسه» در پایین همین صفحه نشان می‌دهد این تفاوت دقیقاً چیست.
+  </div>
+
+  <!-- BEFORE/AFTER COMPARISON -->
+  <div class="section-header reveal" id="comparison">
+    <div class="section-number">★</div>
+    <div class="section-title">نمونه مقایسه — متن ضعیف در برابر متن قوی</div>
+    <div class="section-line"></div>
+  </div>
+  <p class="section-intro reveal">همان پست (Speaker Spotlight #1) با دو نگارش متفاوت — تا تفاوت میان «متن صحیح از نظر فرمول» و «متنی که واقعاً ترغیب می‌کند» مشخص شود. نسخه قوی فرض کرده یک جزئیات واقعی از سخنران در دسترس است.</p>
+
+  <div class="compare-grid reveal">
+    <div class="compare-card compare-weak">
+      <div class="compare-label">❌ نسخه ضعیف — فقط فرمول</div>
+      <div class="detail-text en">Meet the minds shaping Synergy Minds Asia 2026. 🎙️<br><br>Dr. Sarah Chen, Professor at MIT, joins us to share insights on AI safety.<br><br>Why this matters: she works on AI safety.<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>🔗 Register in the comments below.<br><br>#SynergyMindsAsia2026 #ResearchToReality #Conference</div>
+      <div class="compare-why">
+        <strong>چرا ضعیف است:</strong> «she works on AI safety» چیزی نمی‌گوید — هر پروفسور AI همین جمله را دارد. هیچ جزئیات عینی، هیچ عددی، هیچ تصویر ذهنی قابل لمس وجود ندارد. خواننده دلیلی برای توقف اسکرول پیدا نمی‌کند.
+      </div>
+    </div>
+    <div class="compare-card compare-strong">
+      <div class="compare-label">✅ نسخه قوی — جزئیات واقعی + قلاب</div>
+      <div class="detail-text en">Dr. Sarah Chen spent 3 years training AI models to refuse harmful requests — work now used by over 200 million people every day. 🎙️<br><br>At Synergy Minds Asia 2026, she's breaking down what actually works in AI safety, and what doesn't — no buzzwords, just what she's learned building systems people actually trust.<br><br>If you're working in AI, ML, or trust & safety, this is the session to block out.<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>🔗 Seats are filling — register in the comments.<br><br>#SynergyMindsAsia2026 #AISafety #ResearchToReality</div>
+      <div class="compare-why">
+        <strong>چرا قوی است:</strong> یک عدد ملموس («۲۰۰ میلیون نفر») قابل تصور است و اعتبار می‌سازد. جمله «no buzzwords, just what she's learned» شخصیت و صداقت می‌دهد. «this is the session to block out» مستقیماً به مخاطب می‌گوید چرا باید برایش وقت بگذارد. «seats are filling» فوریت ملایم ایجاد می‌کند بدون اغراق.
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight reveal">
+    💡 <strong>نتیجه عملی:</strong> تفاوت اصلی، طول متن نیست — هر دو نسخه تقریباً هم‌اندازه‌اند. تفاوت در این است که نسخه قوی از <strong>یک جزئیات واقعی و قابل لمس</strong> به‌جای عنوان شغلی استفاده می‌کند. به همین دلیل، یکی از مهم‌ترین داده‌هایی که در سند درخواست اطلاعات خواسته شده، «یک جمله درباره دستاورد یا تخصص خاص هر سخنران» است — این دقیقاً همان ماده اولیه‌ای است که این تفاوت را ممکن می‌سازد. وقتی این دیتا برسد، تمام ۱۲ پست تقویم به همین شکل قوی بازنویسی خواهند شد.
+  </div>
+
+  <!-- PILLARS -->
+  <div class="section-header reveal" id="pillars">
+    <div class="section-number">۱</div>
+    <div class="section-title">سه محور محتوایی این ماه</div>
+    <div class="section-line"></div>
+  </div>
+  <p class="section-intro reveal">هر پست در تقویم به یکی از این سه محور تعلق دارد — این ترکیب باعث می‌شود صفحه هم برای شرکت‌کنندگان احتمالی و هم برای فالوورهای جدید جذاب باشد.</p>
+
+  <div class="pillar-legend reveal">
+    <div class="pillar-chip">
+      <div class="pillar-name"><span class="pillar-dot dot-speaker"></span>معرفی سخنران</div>
+      <div class="pillar-desc">Speaker Spotlight — معرفی سخنرانان تأییدشده با ساختار ثابت و برندشده</div>
+    </div>
+    <div class="pillar-chip">
+      <div class="pillar-name"><span class="pillar-dot dot-insight"></span>تحلیل پژوهش/نوآوری</div>
+      <div class="pillar-desc">محتوای مستقل و جذاب درباره روندهای پژوهشی، که در پایان به کنفرانس مرتبط می‌شود</div>
+    </div>
+    <div class="pillar-chip">
+      <div class="pillar-name"><span class="pillar-dot dot-cta"></span>ترغیب به ثبت‌نام</div>
+      <div class="pillar-desc">محتوای مستقیم برای ایجاد فوریت و دعوت به ثبت‌نام در کنفرانس</div>
+    </div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="week-block" id="week1">
+    <div class="section-header reveal" style="margin-top:48px;">
+      <div class="section-number">۲</div>
+      <div class="section-title">برنامه هفته به هفته</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="week-header reveal">
+      <div>
+        <div class="week-title">هفته ۱ — شروع و معرفی</div>
+        <div class="week-dates">June 21 – June 27, 2026</div>
+      </div>
+      <div class="week-focus">تمرکز: آغاز سری Speaker Spotlight</div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">یکشنبه</span><span class="post-date">Jun 21</span></div>
+        <span class="post-pillar pillar-bg-speaker">معرفی سخنران</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پوستر سخنران</span><span class="format-tag">Single Image</span></div>
+        <div class="post-title">Speaker Spotlight #1 — معرفی اولین سخنران تأییدشده با قالب برند جدید</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Meet the minds shaping Synergy Minds Asia 2026. 🎙️<br><br>[Speaker Name], [Title] at [University], joins us to share insights on [specific expertise — to be filled once data is provided].<br><br>Why this matters: [one sentence on their achievement/relevance].<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>🔗 Register in the comments below.<br><br>#SynergyMindsAsia2026 #ResearchToReality #Conference</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی پوستر</div>
+              <div class="detail-text">قالب ثابت Speaker Spotlight: عکس سخنران سمت راست، نام به‌صورت بزرگ و بولد، عنوان/دانشگاه با سایز کوچک‌تر زیر آن. شماره "#1" در گوشه بالا برای برندسازی سری. پالت رنگ: آبی تیره + طلایی (هماهنگ با هویت کنفرانس).</div>
+            </div>
+            <div class="needs-data-flag">⚠ نیاز به دیتا: نام، عنوان، دانشگاه، یک جمله تخصص، عکس باکیفیت سخنران</div>
+            <div class="cta-line">✓ لینک ثبت‌نام در کامنت اول قرار می‌گیرد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">سه‌شنبه</span><span class="post-date">Jun 23</span></div>
+        <span class="post-pillar pillar-bg-insight">تحلیل پژوهش</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">کروسل ۴ اسلاید</span><span class="format-tag">Carousel</span></div>
+        <div class="post-title">چرا پُل زدن میان پژوهش و صنعت اهمیت دارد؟ — محتوای تحلیلی مستقل</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Most groundbreaking research never reaches the people who could use it. 📊<br><br>The gap between academic research and real-world application is one of the biggest barriers to innovation today.<br><br>Swipe through to see why closing that gap matters — and how events built around this exact mission are changing the equation.<br><br>This is the thinking behind Synergy Minds Asia 2026: "Where Research Meets the Real World."<br><br>What's your take — where do you see this gap most clearly in your field? 👇<br><br>#ResearchToReality #Innovation #SynergyMindsAsia2026</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی کروسل (۴ اسلاید)</div>
+              <div class="detail-text">اسلاید ۱: عنوان جذاب با آماره بزرگ. اسلاید ۲: «مشکل» — توضیح شکاف پژوهش-صنعت. اسلاید ۳: «راه‌حل» — نقش رویدادهایی مثل Synergy Minds. اسلاید ۴: CTA با تاریخ و لینک ثبت‌نام. پالت یکسان در همه اسلایدها.</div>
+            </div>
+            <div class="cta-line">✓ بدون نیاز به دیتای اضافه — قابل تولید فوری</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">پنج‌شنبه</span><span class="post-date">Jun 25</span></div>
+        <span class="post-pillar pillar-bg-speaker">معرفی سخنران</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پوستر سخنران</span><span class="format-tag">Single Image</span></div>
+        <div class="post-title">Speaker Spotlight #2 — دومین سخنران، با ادامه قالب برند</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Another brilliant mind joins the Synergy Minds Asia 2026 lineup. 🎙️<br><br>[Speaker Name] brings [X years] of experience in [field], with a focus on [specific expertise].<br><br>[One sentence — what attendees will gain from their session].<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>👉 Tap the link in comments to register.<br><br>#SynergyMindsAsia2026 #SpeakerSpotlight #Innovation</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی پوستر</div>
+              <div class="detail-text">همان قالب پست قبلی با شماره "#2" — تکرار قالب باعث تشخیص سری توسط مخاطب می‌شود.</div>
+            </div>
+            <div class="needs-data-flag">⚠ نیاز به دیتا: نام، عنوان، دانشگاه، یک جمله تخصص، عکس باکیفیت سخنران دوم</div>
+            <div class="cta-line">✓ لینک ثبت‌نام در کامنت اول قرار می‌گیرد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-block" id="week2">
+    <div class="week-header reveal">
+      <div>
+        <div class="week-title">هفته ۲ — معرفی موضوعات کنفرانس</div>
+        <div class="week-dates">June 28 – July 4, 2026</div>
+      </div>
+      <div class="week-focus">تمرکز: Tracks و محتوای آموزشی</div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">یکشنبه</span><span class="post-date">Jun 28</span></div>
+        <span class="post-pillar pillar-bg-cta">ترغیب به ثبت‌نام</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پوستر معرفی Track</span><span class="format-tag">Single Image</span></div>
+        <div class="post-title">معرفی سه مسیر کنفرانس: Main Conference, Innovation Competition, Exhibition</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Synergy Minds Asia 2026 isn't just one event — it's three. 🌐<br><br>🔹 Main Conference: [description from data]<br>🔹 Innovation Competition: [description from data]<br>🔹 Exhibition: [description from data]<br><br>Whichever track fits you — researcher, founder, or industry expert — there's a place for you here.<br><br>📍 Tangerang, Indonesia | Nov 24–26, 2026<br>Register now — link in comments.<br><br>#SynergyMindsAsia2026 #Conference #Innovation</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی پوستر</div>
+              <div class="detail-text">سه ستون یا سه کارت برای هر Track، با آیکون متفاوت برای هر بخش. رنگ‌بندی یکسان با پالت اصلی برند.</div>
+            </div>
+            <div class="needs-data-flag">⚠ نیاز به دیتا: توضیح ۲-۳ جمله‌ای هر Track</div>
+            <div class="cta-line">✓ لینک ثبت‌نام در کامنت اول قرار می‌گیرد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">سه‌شنبه</span><span class="post-date">Jun 30</span></div>
+        <span class="post-pillar pillar-bg-insight">تحلیل پژوهش</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پست متنی + گرافیک ساده</span><span class="format-tag">Text + Image</span></div>
+        <div class="post-title">روند نوآوری در آسیا — یک نگاه تحلیلی به اکوسیستم پژوهشی منطقه</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Asia is becoming one of the fastest-growing innovation ecosystems in the world. 🚀<br><br>Universities and startups across the region are producing research that rivals — and often leads — global benchmarks.<br><br>The challenge isn't talent. It's connection: getting that research in front of the investors, industries, and collaborators who can scale it.<br><br>That's exactly the space Synergy Minds Asia 2026 is built for.<br><br>Are you working on something in this space? Tell us below. 👇<br><br>#Innovation #Asia #ResearchToReality #SynergyMindsAsia2026</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی گرافیک</div>
+              <div class="detail-text">گرافیک ساده با یک آماره یا نقشه منطقه آسیا، رنگ‌بندی هماهنگ با برند. می‌تواند بدون عکس و فقط با تایپوگرافی قوی ساخته شود.</div>
+            </div>
+            <div class="cta-line">✓ بدون نیاز به دیتای اضافه — قابل تولید فوری</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">پنج‌شنبه</span><span class="post-date">Jul 2</span></div>
+        <span class="post-pillar pillar-bg-speaker">معرفی سخنران</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پوستر سخنران</span><span class="format-tag">Single Image</span></div>
+        <div class="post-title">Speaker Spotlight #3 — سومین سخنران</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Speaker Spotlight #3 is here. 🎙️<br><br>[Speaker Name], [Title] at [University/Company], will be joining us in November.<br><br>[One sentence on their expertise or notable work].<br><br>Curious what they'll be sharing? Stay tuned for session details.<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>🔗 Register — link in comments.<br><br>#SynergyMindsAsia2026 #SpeakerSpotlight</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی پوستر</div>
+              <div class="detail-text">ادامه قالب ثابت سری با شماره "#3".</div>
+            </div>
+            <div class="needs-data-flag">⚠ نیاز به دیتا: نام، عنوان، دانشگاه، یک جمله تخصص، عکس باکیفیت سخنران سوم</div>
+            <div class="cta-line">✓ لینک ثبت‌نام در کامنت اول قرار می‌گیرد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-block" id="week3">
+    <div class="week-header reveal">
+      <div>
+        <div class="week-title">هفته ۳ — تعامل و اعتمادسازی</div>
+        <div class="week-dates">July 5 – July 11, 2026</div>
+      </div>
+      <div class="week-focus">تمرکز: تعامل مخاطب و پارتنرها</div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">یکشنبه</span><span class="post-date">Jul 5</span></div>
+        <span class="post-pillar pillar-bg-cta">ترغیب به ثبت‌نام</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">نظرسنجی (Poll)</span><span class="format-tag">Interactive Poll</span></div>
+        <div class="post-title">نظرسنجی تعاملی: کدام مسیر کنفرانس برای شما جذاب‌تر است؟</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Quick question for our community 👋<br><br>Which track of Synergy Minds Asia 2026 sounds most exciting to you?<br><br>🔹 Main Conference (research presentations)<br>🔹 Innovation Competition (startup pitches)<br>🔹 Exhibition (networking & showcases)<br>🔹 All three!<br><br>Vote below — and tell us why in the comments. 👇<br><br>#SynergyMindsAsia2026 #Conference</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">نکته فرمت</div>
+              <div class="detail-text">از فرمت نظرسنجی بومی لینکدین (Poll) استفاده شود — این فرمت معمولاً engagement بالاتری نسبت به پست‌های معمولی دارد و برای صفحات کوچک بسیار مؤثر است.</div>
+            </div>
+            <div class="cta-line">✓ بدون نیاز به دیتای اضافه — قابل تولید فوری</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">سه‌شنبه</span><span class="post-date">Jul 7</span></div>
+        <span class="post-pillar pillar-bg-cta">ترغیب به ثبت‌نام</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پوستر معرفی پارتنر</span><span class="format-tag">Single Image</span></div>
+        <div class="post-title">معرفی یکی از پارتنرهای کنفرانس و اهمیت همکاری</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">We're proud to partner with [Partner Name] for Synergy Minds Asia 2026. 🤝<br><br>[One sentence on what this partner brings — research network, sponsorship, host institution, etc.]<br><br>Partnerships like this are what make this event possible — connecting institutions, researchers, and industries across borders.<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br><br>#SynergyMindsAsia2026 #Partnership #Collaboration</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی پوستر</div>
+              <div class="detail-text">لوگوی پارتنر در سایز خوانا و بزرگ (نه ردیف فشرده با چندین لوگو دیگر) + یک جمله توضیح در کنار آن.</div>
+            </div>
+            <div class="needs-data-flag">⚠ نیاز به دیتا: نام پارتنر مشخص برای این هفته + لوگوی باکیفیت + یک جمله توضیح</div>
+            <div class="cta-line">✓ لینک ثبت‌نام در کامنت اول قرار می‌گیرد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">پنج‌شنبه</span><span class="post-date">Jul 9</span></div>
+        <span class="post-pillar pillar-bg-speaker">معرفی سخنران</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پوستر سخنران</span><span class="format-tag">Single Image</span></div>
+        <div class="post-title">Speaker Spotlight #4 — چهارمین سخنران</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Speaker Spotlight #4 — say hello to [Speaker Name]. 🎙️<br><br>[Title] at [University/Company], specializing in [field].<br><br>[One sentence on why their session matters for attendees].<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>🔗 Secure your seat — link in comments.<br><br>#SynergyMindsAsia2026 #SpeakerSpotlight</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی پوستر</div>
+              <div class="detail-text">ادامه قالب سری با شماره "#4".</div>
+            </div>
+            <div class="needs-data-flag">⚠ نیاز به دیتا: نام، عنوان، دانشگاه، یک جمله تخصص، عکس باکیفیت سخنران چهارم</div>
+            <div class="cta-line">✓ لینک ثبت‌نام در کامنت اول قرار می‌گیرد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-block" id="week4">
+    <div class="week-header reveal">
+      <div>
+        <div class="week-title">هفته ۴ — تثبیت و ارزیابی</div>
+        <div class="week-dates">July 12 – July 18, 2026</div>
+      </div>
+      <div class="week-focus">تمرکز: جمع‌بندی ماه و آماده‌سازی برای ماه بعد</div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">یکشنبه</span><span class="post-date">Jul 12</span></div>
+        <span class="post-pillar pillar-bg-insight">تحلیل پژوهش</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">کروسل ۳ اسلاید</span><span class="format-tag">Carousel</span></div>
+        <div class="post-title">۳ دلیل برای شرکت در یک کنفرانس بین‌رشته‌ای — محتوای آموزشی</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Still on the fence about attending a research conference? Here's why it's worth it. 📌<br><br>Swipe through 3 reasons that go beyond just "networking."<br><br>Synergy Minds Asia 2026 brings all three together in one place.<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>Link to register in comments.<br><br>#SynergyMindsAsia2026 #Conference #Research</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی کروسل (۳ اسلاید)</div>
+              <div class="detail-text">اسلاید ۱: عنوان. اسلاید ۲و۳: دو دلیل اول با آیکون. اسلاید ۴ (اختیاری): CTA نهایی.</div>
+            </div>
+            <div class="cta-line">✓ بدون نیاز به دیتای اضافه — قابل تولید فوری</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">سه‌شنبه</span><span class="post-date">Jul 14</span></div>
+        <span class="post-pillar pillar-bg-speaker">معرفی سخنران</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پوستر سخنران</span><span class="format-tag">Single Image</span></div>
+        <div class="post-title">Speaker Spotlight #5 — پنجمین سخنران</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">Speaker Spotlight #5. 🎙️<br><br>[Speaker Name] joins Synergy Minds Asia 2026 to share expertise in [field].<br><br>[One sentence — their relevance/achievement].<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>🔗 Register — link in comments.<br><br>#SynergyMindsAsia2026 #SpeakerSpotlight</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی پوستر</div>
+              <div class="detail-text">ادامه قالب سری با شماره "#5".</div>
+            </div>
+            <div class="needs-data-flag">⚠ نیاز به دیتا: نام، عنوان، دانشگاه، یک جمله تخصص، عکس باکیفیت سخنران پنجم</div>
+            <div class="cta-line">✓ لینک ثبت‌نام در کامنت اول قرار می‌گیرد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-card-top">
+        <div class="post-day-date"><span class="post-day">پنج‌شنبه</span><span class="post-date">Jul 16</span></div>
+        <span class="post-pillar pillar-bg-cta">ترغیب به ثبت‌نام</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-format-row"><span class="format-tag">پوستر جمع‌بندی</span><span class="format-tag">Single Image</span></div>
+        <div class="post-title">جمع‌بندی ماه: تا اینجا چه سخنرانانی معرفی شدند + یادآوری ثبت‌نام</div>
+        <div class="post-detail-toggle" onclick="toggleDetail(this)"><span class="chev">▾</span>مشاهده جزئیات کامل</div>
+        <div class="post-detail">
+          <div class="post-detail-inner">
+            <div class="detail-block">
+              <div class="detail-label">متن پیشنهادی (انگلیسی)</div>
+              <div class="detail-text en">A quick recap of who's joining us at Synergy Minds Asia 2026 so far. 📋<br><br>[Grid or list of 5 confirmed speakers introduced this month]<br><br>And there's more to come.<br><br>📅 Nov 24–26, 2026 | Tangerang, Indonesia<br>Don't wait — register today. Link in comments.<br><br>#SynergyMindsAsia2026 #Conference</div>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">طراحی پوستر</div>
+              <div class="detail-text">گرید ۵ عکس کوچک سخنرانان معرفی‌شده در این ماه، با عنوان "Meet Our Speakers So Far" در بالا.</div>
+            </div>
+            <div class="cta-line">✓ از عکس‌های سخنرانان قبلی استفاده می‌شود — دیتای اضافه لازم نیست</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="section-header reveal" id="kpi">
+    <div class="section-number">۳</div>
+    <div class="section-title">اهداف این ماه</div>
+    <div class="section-line"></div>
+  </div>
+  <p class="section-intro reveal">اهداف واقع‌بینانه با شروع از پایه فعلی (۸۵ فالوور، ۳ پست منتشرشده).</p>
+
+  <div class="kpi-strip reveal">
+    <div class="kpi-mini"><div class="num">+۸۰</div><div class="lbl">فالوور جدید تخمینی</div></div>
+    <div class="kpi-mini"><div class="num">۱۲</div><div class="lbl">پست منتشرشده</div></div>
+    <div class="kpi-mini"><div class="num">۵</div><div class="lbl">سخنران معرفی‌شده</div></div>
+    <div class="kpi-mini"><div class="num">۵–۸٪</div><div class="lbl">نرخ تعامل هدف</div></div>
+  </div>
+
+  <!-- POSTING TIME -->
+  <div class="section-header reveal">
+    <div class="section-number">۴</div>
+    <div class="section-title">زمان‌بندی پیشنهادی انتشار</div>
+    <div class="section-line"></div>
+  </div>
+  <p class="section-intro reveal">با توجه به این‌که مخاطب هدف بین‌المللی است (آسیا، اروپا)، این بازه‌های زمانی پوشش بهتری ایجاد می‌کنند.</p>
+
+  <table class="timing-table reveal">
+    <tr><th>روز</th><th>ساعت پیشنهادی (به وقت ایران)</th><th>دلیل</th></tr>
+    <tr><td>یکشنبه</td><td>۱۰:۰۰ صبح</td><td>پوشش هم‌زمان صبح آسیا و صبح اروپا</td></tr>
+    <tr><td>سه‌شنبه</td><td>۱۷:۰۰ عصر</td><td>پوشش بازه فعال میانه هفته در اروپا</td></tr>
+    <tr><td>پنج‌شنبه</td><td>۱۰:۰۰ صبح</td><td>شروع آخر هفته کاری منطقه آسیا-اقیانوسیه</td></tr>
+  </table>
+
+</div>
+
+<div class="contact-bar">
+  <div class="item"><div class="lbl">مشاور</div><div class="val">مهسا بهزادی</div></div>
+  <div class="item"><div class="lbl">لینکدین</div><div class="val"><a href="https://www.linkedin.com/in/mahsa-behzadii" target="_blank">linkedin.com/in/mahsa-behzadii</a></div></div>
+  <div class="item"><div class="lbl">کنفرانس</div><div class="val"><a href="https://www.synergyminds.net/" target="_blank">synergyminds.net</a></div></div>
+  <div class="item"><div class="lbl">دوره تقویم</div><div class="val">21 Jun – 18 Jul 2026</div></div>
+</div>
+
+<button class="pdf-btn" onclick="printAsPDF()">🖨 ذخیره به PDF</button>
+
+<div id="pdf-instructions" style="display:none;position:fixed;inset:0;background:rgba(13,27,42,0.85);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:16px;padding:40px 48px;max-width:480px;font-family:'Vazirmatn',sans-serif;text-align:center;direction:rtl;">
+    <div style="font-size:32px;margin-bottom:16px;">🖨</div>
+    <h3 style="font-size:20px;font-weight:700;color:#1A3A5C;margin-bottom:12px;">ذخیره به PDF</h3>
+    <p style="font-size:14px;color:#4A5568;line-height:1.7;margin-bottom:8px;">در پنجره چاپ که باز می‌شود:</p>
+    <ol style="font-size:14px;color:#4A5568;line-height:2;text-align:right;margin-bottom:24px;padding-left:20px;">
+      <li>مقصد را روی <strong>Save as PDF</strong> بذار</li>
+      <li>سایز کاغذ را <strong>A3</strong> یا <strong>A4</strong> انتخاب کن</li>
+      <li>حاشیه‌ها را روی <strong>None</strong> بذار</li>
+      <li>✅ گزینه <strong>Background graphics</strong> را فعال کن</li>
+    </ol>
+    <button onclick="document.getElementById('pdf-instructions').style.display='none';window.print();" style="background:#C8860A;color:white;border:none;border-radius:8px;padding:12px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Vazirmatn',sans-serif;">باز کردن پنجره چاپ ←</button>
+    <button onclick="document.getElementById('pdf-instructions').style.display='none';" style="background:none;border:none;color:#6B7A8D;font-size:13px;cursor:pointer;margin-top:12px;display:block;width:100%;font-family:'Vazirmatn',sans-serif;">انصراف</button>
+  </div>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function toggleDetail(el) {
+    el.classList.toggle('open');
+    const detail = el.nextElementSibling;
+    detail.classList.toggle('open');
+  }
+
+  function printAsPDF() {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    document.querySelectorAll('.post-detail').forEach(el => el.classList.add('open'));
+    document.getElementById('pdf-instructions').style.display = 'flex';
+  }
+
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    document.querySelectorAll('.post-detail').forEach(el => el.classList.add('open'));
+  });
+</script>
+</body>
+</html>
